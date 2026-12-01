@@ -29,7 +29,19 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 .modtitle.red{color:#b12b22}
 .num{flex:none;width:27px;height:27px;border-radius:6px;color:#fff;font-size:16px;font-weight:900;
   display:flex;align-items:center;justify-content:center}
-.n1{background:#2e6b4f}.n2{background:#a2631e}.n3{background:#203c63}.n4{background:#2e6b4f}.n5{background:#8a5a1e}.n6{background:#b12b22}
+.n0{background:#2e6b4f}.n1{background:#2e6b4f}.n2{background:#a2631e}.n3{background:#203c63}.n4{background:#2e6b4f}.n5{background:#8a5a1e}.n6{background:#b12b22}
+/* 政策变化概览 */
+.chg{width:100%;border-collapse:collapse;table-layout:fixed}
+.chg th{font-size:12.5px;padding:9px 10px}
+.chg td{font-size:12.2px;line-height:1.66;padding:8px 10px;vertical-align:top;border-bottom:1px solid #eceef1}
+.chg tr:last-child td{border-bottom:none}
+.chg tbody tr:nth-child(even){background:#fafbfc}
+.chg .cx{font-size:13px;font-weight:900;color:#1f2530;letter-spacing:.5px}
+.chg .cm{font-size:11.8px;font-weight:800;color:#44505c;line-height:1.55}
+.up{color:#2e6b4f;font-weight:900}
+.down{color:#c01008;font-weight:900}
+.keep{color:#6b6b70;font-weight:800}
+.tagchg{display:inline-block;margin-top:5px;font-size:10.3px;font-weight:900;letter-spacing:.3px;border-radius:4px;padding:2px 7px;color:#fff;background:#5a3a6b}
 .pill{flex:none;background:#f5a623;color:#fff;font-size:11.5px;font-weight:900;letter-spacing:.5px;
   border-radius:20px;padding:5px 13px;white-space:nowrap}
 .pill.g{background:#2e6b4f}.pill.b{background:#203c63}.pill.r{background:#c01008}
@@ -102,7 +114,7 @@ td b{color:#8a2429;font-weight:900}
  <div class="hd">
    <div class="kick">零跑汽车 · 深莞片区零售管理 · 2026 年 12 月政策汇编</div>
    <h1>12 月政策一览说明</h1>
-   <div class="sub">6 份专项激励通知 ＋ 1 份零售运营管理激励政策 ｜ 执行期 <b>12.1 — 12.31</b> ｜ 一张图看懂「谁拿钱 · 拿多少 · 什么时候关闸」</div>
+   <div class="sub">6 份专项激励通知 ＋ 1 份零售运营管理激励政策 ｜ 执行期 <b>12.1 — 12.31</b><br>一张图看懂「谁拿钱 · 拿多少 · 什么时候关闸」</div>
  </div>
 
  <div class="wrap">
@@ -115,8 +127,60 @@ td b{color:#8a2429;font-weight:900}
   <div class="why">
     <div class="whyhead">先记住这 3 件事<span class="whytag">结论先行 · 讲给门店听</span></div>
     <p><span class="no">①</span><b>12 月的钱分 3 类，口径独立、多数可叠加</b>：C 端能量积分 / 尾款权益（发给购车人零跑 App）、门店与个人专项激励（发给门店 / 体验工程师，返利兑付或京东卡）、零售运营管理激励（按月度总分排名分档，发给门店）。三类互不冲抵，同一台车可分别享受。</p>
-    <p><span class="no">②</span><b>最早的关闸不是 12.31，是 12.13 24:00</b>——双十二限时专项（7 车系 5000 能量积分）到期即止；其余大多 12.31 关闸，但 A05 体验工程师专项、D99 红包允许交付延到 <b>2027.1.31</b>。下定与交付是两个日期，逐份对清楚。</p>
+    <p><span class="no">②</span><b>最早的关闸不是 12.31，是 12.13 24:00</b>——双十二限时专项（7 车系 5000 能量积分 ＋ 4 车型影音会员年卡四选一）到期即止；其余大多 12.31 关闸，但 A05 体验工程师专项、D99 红包允许交付延到 <b>2027.1.31</b>。下定与交付是两个日期，逐份对清楚。</p>
     <p><span class="no">③</span>零售运营管理激励的「实奖」不等于档位金额：<b>组别额度 × 线下检核系数 × 零小跑交付台数 ＋ 负激励</b>；潜客流程执行落在后 30% 时<b>系数 = 0</b>，档位再高当月也为零。抓排名的同时必须抓线下检核。</p>
+  </div>
+
+  <!-- 模块 0 · 政策变化概览（本次补充） -->
+  <div class="mod">
+    <div class="modhead"><div class="modtitle"><span class="num n0">览</span>12 月商务政策变化概览（相对 11 月：取消 / 加码 / 延续）</div><span class="pill g">新增补充 · 变化视角</span></div>
+    <table class="chg">
+      <thead class="th-green"><tr><th style="width:10%">车系</th><th style="width:21%">车型 / 专项</th><th style="width:34%">B 端政策</th><th style="width:35%">C 端权益</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="cx">A 系</td><td class="cm">A05</td>
+          <td><span class="down">1. 取消</span>「A05 超额锁单激励」（<b>0 / 500 / 1000 / 2000 元</b>，四档）<br><span class="up">2. 加码</span>「体验工程师激励」<span class="amt">400 元/台</span></td>
+          <td><span class="up">加码</span>：C 端能量积分 <span class="amt">6000 积分/台</span></td>
+        </tr>
+        <tr>
+          <td class="cx">A 系</td><td class="cm">A10</td>
+          <td><span class="keep">延续 11 月</span></td>
+          <td><span class="keep">延续 11 月</span></td>
+        </tr>
+        <tr>
+          <td class="cx">B 系</td><td class="cm">27 款 B10 / 27 款 B01 / 26 款 Lafa5</td>
+          <td><span class="keep">延续 11 月</span></td>
+          <td><span class="keep">延续 11 月</span></td>
+        </tr>
+        <tr>
+          <td class="cx">C 系</td><td class="cm">27 款 C10 / C11 / C16</td>
+          <td><span class="down">1. 取消</span>「C10 超额锁单激励」（<b>0 / 200 / 400 / 800 元</b>，四档）</td>
+          <td><span class="keep">延续 11 月</span></td>
+        </tr>
+        <tr>
+          <td class="cx">D 系</td><td class="cm">D19</td>
+          <td><span class="keep">延续 11 月</span></td>
+          <td><span class="up">1. 加码</span>：金融贴息 <span class="amt">5200 元</span>（贴息额度由 7800 元/台调整到 13000，<b>至高 2 年 25 万 0 息</b>）<br><span class="keep">2. 延续</span>：现金权益 <span class="amt">1500 元/台</span></td>
+        </tr>
+        <tr>
+          <td class="cx">D 系</td><td class="cm">D99</td>
+          <td><span class="keep">延续 11 月</span></td>
+          <td><span class="keep">延续 11 月</span></td>
+        </tr>
+        <tr>
+          <td class="cx">双十二<br>限时</td><td class="cm">能量积分<span class="tagchg">加码</span></td>
+          <td>/</td>
+          <td>1. 政策时间 <span class="ddl">12.1—12.13</span>；2. 政策权益 <span class="up">加码 5000 积分/台</span>；3. 政策车型 <b>A05、B01、B10、26 款 Lafa5（含 Ultra）、C10、C11、C16</b></td>
+        </tr>
+        <tr>
+          <td class="cx">双十二<br>限时</td><td class="cm">影音会员年卡权益<span class="tagchg">加码</span></td>
+          <td>/</td>
+          <td>1. 政策时间 <span class="ddl">12.1—12.13</span>；2. 政策权益 <b>加码 QQ 音乐 / B 站 / 爱奇艺 / 喜马拉雅年卡会员四选一</b>；3. 政策车型 <b>A05、B01、B10、26 款 Lafa5（含 Ultra）</b></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="subnote"><b>本月变化一句话：</b>B 端只有两类动作——<span class="down">取消</span> A05 / C10 的 11 月超额锁单激励（四档口径作废）、<span class="up">加码</span> A05 体验工程师激励 400 元/台，其余车系 B 端与 C 端政策<b>全部延续 11 月</b>；C 端新增集中在 A05 6000 积分、D19 金融贴息 5200 元、以及双十二两项限时权益。<span class="tagchg" style="margin-left:6px">政策文件详见零小跑通知</span></div>
+    <div class="subnote"><b>口径提示：</b>①「影音会员年卡权益」为本次变化概览新增，原 7 份通知未列，按 12.1—12.13 与双十二能量积分同窗口执行；②概览中 D19「延续：现金权益 1500 元/台」与《12 月限时专项权益》中的「1500 元/台尾款抵扣券」表述不同，是否同一笔权益<b>以零小跑通知 / 原通知为准</b>，不要对客户重复承诺；③双十二能量积分车型与《双十二限时专项激励》原通知一致，均为 7 车系（含 C11、C16）。</div>
   </div>
 
   <!-- 模块 1 -->
@@ -148,6 +212,12 @@ td b{color:#8a2429;font-weight:900}
           <td><span class="amt">2000 元/台</span><br><span style="font-size:11.5px;color:#7a7a7a">尾款抵扣券</span></td>
           <td>26 款 <b>Lafa5（含 Ultra）</b></td>
           <td>12 月限时；「Lafa ONE 岁」基金，抵扣券发至购车人零跑 App，<b>可叠加</b></td>
+        </tr>
+        <tr>
+          <td><div class="pn">双十二限时影音会员年卡</div><div class="pn2">本次变化概览新增</div><span class="tagnew">12.13 24:00 关闸</span></td>
+          <td><span class="amt">年卡 4 选 1</span><br><span style="font-size:11.5px;color:#7a7a7a">QQ 音乐 / B 站 / 爱奇艺 / 喜马拉雅</span></td>
+          <td><b>4 车型</b>：A05 / B01 / B10 / 26 款 Lafa5（含 Ultra）</td>
+          <td><span class="ddl">12.1—12.13</span>；加码权益，与双十二能量积分<b>同窗口</b>，详见零小跑通知</td>
         </tr>
       </tbody>
     </table>
@@ -264,36 +334,37 @@ td b{color:#8a2429;font-weight:900}
 
   <!-- 模块 6 -->
   <div class="mod">
-    <div class="modhead"><div class="modtitle red"><span class="num n6">6</span>关键时间轴 &amp; 六条红线</div><span class="pill r">照着念 · 别记错</span></div>
+    <div class="modhead"><div class="modtitle red"><span class="num n6">6</span>关键时间轴 &amp; 七条红线</div><span class="pill r">照着念 · 别记错</span></div>
     <div class="mini"><i>6.1</i>关闸时间轴（下定 / 交付 / 兑付三个口径要分开）</div>
     <table>
       <thead class="tl"><tr><th style="width:22%">时间</th><th style="width:34%">节点</th><th style="width:44%">涉及政策 / 影响</th></tr></thead>
       <tbody>
         <tr><td><span class="ddl">12.1</span></td><td>全部 12 月政策生效</td><td>7 份通知同步启动；运营激励按 12 月考核口径计分</td></tr>
-        <tr><td><span class="ddl">12.13 24:00</span></td><td><b>双十二限时专项关闸（最早）</b></td><td>7 车系 5000 能量积分到期即止；此节点后下定不再享受，勿按月底记</td></tr>
+        <tr><td><span class="ddl">12.13 24:00</span></td><td><b>双十二限时专项关闸（最早）</b></td><td>7 车系 5000 能量积分、影音会员年卡权益到期即止；此节点后下定不再享受，勿按月底记</td></tr>
         <tr><td><span class="ddl">12.31</span></td><td>大部分专项下定 / 交付关闸</td><td>A05 专项、A05 体验工程师锁单、D99 下定、12 月限时权益、Lafa5 交付</td></tr>
         <tr><td><span class="ddl">2027.1.31</span></td><td>部分政策交付截止（宽限期）</td><td>A05 体验工程师专项、D99 红包：12 月下定、1.31 前交付仍算</td></tr>
         <tr><td>2027.1 / 2027.2</td><td>兑付 / 发放窗口</td><td>2027.1 Lafa5 专项返利兑付；2027.2 D99 红包京东卡发放；A05 体验工程师为交付次月兑付</td></tr>
       </tbody>
     </table>
-    <div class="mini"><i>6.2</i>六条红线</div>
+    <div class="mini"><i>6.2</i>七条红线</div>
     <div class="reds">
-      <div class="reditem"><i>一</i><span><b>12.13 24:00</b>是双十二专项关闸，不是 12.31，别把客户约到月底。</span></div>
+      <div class="reditem"><i>一</i><span><b>12.13 24:00</b>是双十二专项关闸（含影音会员年卡），不是 12.31，别把客户约到月底。</span></div>
       <div class="reditem"><i>二</i><span>重复订单 / 重复下单 / 重复交付<b>一律不重复享受</b>，一车一单核销。</span></div>
       <div class="reditem"><i>三</i><span>不得虚假锁单、线索 / 试驾 / 到店 / 订单造假，<b>全额取消并追溯回收</b>。</span></div>
       <div class="reditem"><i>四</i><span>D99 红包须<b>官方渠道下定、付 5000 元定金</b>，否则不予认定。</span></div>
       <div class="reditem"><i>五</i><span>「未验收门店」专项仅限对应门店，<b>不得与已验收门店口径混用</b>。</span></div>
       <div class="reditem"><i>六</i><span>运营激励<b>系数可能为 0</b>，只冲排名不抓线下检核＝白干；申诉限成绩后 3 个工作日。</span></div>
+      <div class="reditem"><i>七</i><span>11 月 <b>A05 / C10 超额锁单激励（四档）12 月已取消</b>，别再按 11 月口径给门店算账或对客户承诺。</span></div>
     </div>
   </div>
 
   <div class="final">
     <div class="finalh">一 句 话</div>
-    <div class="finalp">12 月的钱分三处：<b>C 端发 App 的积分与尾款券、门店 / 个人的京东卡与返利、按 100 分排名落到 1600—0 元/台的运营激励</b>。三处多数可叠加，但各有车系门槛与时间窗——先把 <b>12.13 24:00</b> 的双十二专项锁进 12 月，再把线下检核系数守住，排名才换得成实奖。</div>
+    <div class="finalp">12 月的钱分三处：<b>C 端发 App 的积分与尾款券（含双十二影音会员年卡）、门店 / 个人的京东卡与返利、按 100 分排名落到 1600—0 元/台的运营激励</b>；同时记住 11 月超额锁单激励已取消。三处多数可叠加，但各有车系门槛与时间窗——先把 <b>12.13 24:00</b> 的双十二专项锁进 12 月，再把线下检核系数守住，排名才换得成实奖。</div>
   </div>
 
   <div class="foot">
-    <b>政策依据（7 份）：</b>《A05 限时专项能量积分》《双十二限时专项激励》《12 月限时专项权益》《A05 全系体验工程师专项激励》《D99 门店个人现金红包》《2026 款 Lafa5（含 Ultra）专项激励》《12 月零售运营管理激励政策》（零跑汽车零售部 2026.12.1）。本说明为华南大区内部汇总整理，具体条目、口径与金额以厂家及区域正式下发版本为准；如有出入，以原通知为准。
+    <b>政策依据（7 份）：</b>《A05 限时专项能量积分》《双十二限时专项激励》《12 月限时专项权益》《A05 全系体验工程师专项激励》《D99 门店个人现金红包》《2026 款 Lafa5（含 Ultra）专项激励》《12 月零售运营管理激励政策》（零跑汽车零售部 2026.12.1）。<b>另参考《12 月商务政策变化概览》</b>（政策文件详见零小跑通知）补充「取消 / 加码 / 延续」变化与影音会员年卡权益。本说明为华南大区内部汇总整理，具体条目、口径与金额以厂家及区域正式下发版本为准；如有出入，以原通知为准。
     <div class="footb"><span>零跑汽车 · 华南大区零售管理 整理</span><span>2026年12月1日</span></div>
   </div>
  </div>
