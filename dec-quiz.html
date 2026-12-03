@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>零跑汽车 2026年12月商务政策 · 知识测试20题</title>
+<style>
+  :root {
+    --bg: #F2F5F8;
+    --card-bg: #FFFFFF;
+    --dark: #0A1F2E;
+    --teal: #00A4A6;
+    --teal15: #E0F5F5;
+    --orange: #FF6B2C;
+    --orange15: #FFF0E8;
+    --gold: #F5A623;
+    --gold15: #FFF8E8;
+    --red: #E8392B;
+    --red15: #FDECEA;
+    --blue: #2B6CB0;
+    --blue15: #E8F0F8;
+    --green: #0EA55F;
+    --green15: #E5F6EC;
+    --border: #E2E8F0;
+    --text: #1E293B;
+    --text2: #64748B;
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; }
+
+  .hero {
+    background: linear-gradient(135deg, #0A1F2E 0%, #0D2E3F 55%, #00A4A6 130%);
+    color: white; padding: 36px 0 28px; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content:''; position:absolute; top:-30%; right:-10%;
+    width:360px; height:360px;
+    background: radial-gradient(circle, rgba(255,107,44,0.1) 0%, transparent 70%);
+    border-radius:50%;
+  }
+  .hero-inner { position:relative; z-index:1; max-width:760px; margin:0 auto; padding:0 20px; }
+  .hero-badge {
+    display:inline-block; background:rgba(255,255,255,0.15); backdrop-filter:blur(10px);
+    padding:4px 14px; border-radius:20px; font-size:12px; margin-bottom:10px;
+  }
+  .hero h1 { font-size:22px; font-weight:900; }
+  .hero .sub { font-size:13px; opacity:0.8; margin-top:4px; }
+
+  .score-bar {
+    position: sticky; top: 0; z-index: 100;
+    background: white; border-bottom: 1.5px solid var(--border);
+    padding: 10px 20px; box-shadow: var(--shadow-md);
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    max-width: 760px; margin: 0 auto;
+  }
+  .score-text { font-size: 14px; font-weight: 700; color: var(--dark); }
+  .score-num { font-size: 20px; font-weight: 900; color: var(--teal); }
+  .score-total { font-size: 14px; color: var(--text2); }
+  .score-bar .btn {
+    background: var(--orange); color: white; border: none;
+    padding: 6px 18px; border-radius: 8px; font-size: 13px; font-weight: 700;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .score-bar .btn:hover { background: #E55A1A; transform: translateY(-1px); }
+  .score-bar .btn:disabled { background: var(--text2); cursor: not-allowed; transform:none; }
+
+  .btn-big {
+    background: linear-gradient(135deg, var(--teal), #0EA5E9);
+    color: white; border: none; border-radius: 12px;
+    padding: 16px 40px; font-size: 17px; font-weight: 800;
+    cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 14px rgba(0,164,166,0.35);
+  }
+  .btn-big:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,164,166,0.45); }
+  .btn-big:active { transform: translateY(0); }
+
+  .q-card {
+    background: white; border-radius: 12px; padding: 20px 24px;
+    box-shadow: var(--shadow-md); margin-top: 16px; border: 1px solid var(--border);
+    transition: border-color 0.3s;
+  }
+  .q-card.correct { border: 2px solid var(--green); }
+  .q-card.wrong { border: 2px solid var(--red); }
+  .q-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+  .q-num {
+    background: var(--dark); color: white;
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; flex-shrink: 0;
+  }
+  .q-title { font-size: 15px; font-weight: 600; line-height: 1.6; }
+  .q-type {
+    font-size: 10px; padding: 1px 8px; border-radius: 4px; font-weight: 700;
+    margin-left: 6px; vertical-align: middle;
+  }
+  .q-type-choice { background: var(--teal15); color: var(--teal); }
+  .q-type-judge { background: var(--blue15); color: var(--blue); }
+
+  .opt-list { display: flex; flex-direction: column; gap: 8px; }
+  .opt {
+    display: flex; align-items: center; gap: 10px;
+    border: 1.5px solid var(--border); border-radius: 8px;
+    padding: 10px 14px; cursor: pointer; transition: all 0.2s;
+    font-size: 14px;
+  }
+  .opt:hover { border-color: var(--teal); background: var(--teal15); }
+  .opt.selected { border-color: var(--blue); background: var(--blue15); }
+  .opt.correct-opt { border-color: var(--green); background: var(--green15); }
+  .opt.wrong-opt { border-color: var(--red); background: var(--red15); }
+  .opt input[type=radio] { width: 18px; height: 18px; accent-color: var(--blue); flex-shrink: 0; }
+  .opt-label { flex: 1; }
+
+  .explain {
+    margin-top: 12px; padding: 12px 16px; border-radius: 8px;
+    font-size: 13px; line-height: 1.7; display: none;
+  }
+  .explain.show { display: block; }
+  .explain.correct-explain { background: var(--green15); border-left: 4px solid var(--green); }
+  .explain.wrong-explain { background: var(--red15); border-left: 4px solid var(--red); }
+  .explain-tag { font-weight: 700; font-size: 12px; margin-bottom: 4px; }
+
+  .section-tag {
+    margin-top: 22px; padding: 10px 14px; border-radius: 8px;
+    font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px;
+  }
+  .section-tag-choice { background: var(--teal15); color: var(--teal); }
+  .section-tag-judge { background: var(--blue15); color: var(--blue); }
+
+  .result-banner {
+    margin-top: 24px; border-radius: 14px; padding: 28px;
+    text-align: center; display: none;
+  }
+  .result-banner.show { display: block; }
+  .result-banner .score-big { font-size: 44px; font-weight: 900; letter-spacing: -1px; }
+  .result-banner .score-label { font-size: 15px; margin-top: 6px; font-weight: 700; }
+  .result-banner .score-detail { margin-top:10px; font-size: 13px; color: var(--text2); }
+  .result-banner.pass { background: linear-gradient(135deg, var(--green15), #C8F0D8); border: 2px solid var(--green); }
+  .result-banner.pass .score-big { color: var(--green); }
+  .result-banner.mid { background: linear-gradient(135deg, var(--gold15), #FFE9B8); border: 2px solid var(--gold); }
+  .result-banner.mid .score-big { color: #C07B00; }
+  .result-banner.fail { background: linear-gradient(135deg, var(--blue15), #D9E8F7); border: 2px solid var(--blue); }
+  .result-banner.fail .score-big { color: var(--blue); }
+
+  /* 情绪价值 · 鼓励语卡片 */
+  .warm-card {
+    margin-top: 16px; border-radius: 14px; padding: 22px 24px;
+    background: linear-gradient(135deg, #FFFFFF 0%, #FFF8F3 100%);
+    border: 1.5px solid #F6D9C6; box-shadow: var(--shadow-md); display: none;
+  }
+  .warm-card.show { display: block; }
+  .warm-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    font-size: 15px; font-weight: 800; color: var(--dark); margin-bottom: 14px; flex-wrap: wrap;
+  }
+  .warm-head .warm-title { display: flex; align-items: center; gap: 8px; }
+  .warm-btn {
+    background: white; color: var(--orange); border: 1.5px solid var(--orange);
+    padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 700;
+    cursor: pointer; transition: all .2s; white-space: nowrap;
+  }
+  .warm-btn:hover { background: var(--orange15); transform: translateY(-1px); }
+  .warm-list { display: flex; flex-direction: column; gap: 10px; }
+  .warm-item {
+    display: flex; gap: 10px; align-items: flex-start;
+    background: white; border-radius: 10px; padding: 12px 14px;
+    font-size: 13.5px; line-height: 1.7; color: var(--text);
+    border-left: 3px solid var(--orange);
+    animation: warmIn .45s ease both;
+  }
+  .warm-item:nth-child(2) { animation-delay: .12s; border-left-color: var(--teal); }
+  .warm-item:nth-child(3) { animation-delay: .24s; border-left-color: var(--gold); }
+  .warm-item:nth-child(4) { animation-delay: .36s; border-left-color: var(--green); }
+  .warm-item .wi { font-size: 15px; flex-shrink: 0; }
+  @keyframes warmIn { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform: translateY(0); } }
+  .warm-foot { margin-top: 14px; font-size: 12.5px; color: var(--text2); text-align: center; line-height: 1.7; }
+
+  .restart-wrap { text-align:center; margin: 22px 0 6px; }
+  .restart-btn {
+    background: white; color: var(--dark); border: 1.5px solid var(--border);
+    padding: 9px 22px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .restart-btn:hover { border-color: var(--teal); color: var(--teal); }
+
+  /* 彩带 */
+  .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 200; overflow: hidden; }
+  .confetti i {
+    position: absolute; top: -14px; width: 8px; height: 14px; border-radius: 2px;
+    animation: fall linear forwards;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(105vh) rotate(720deg); opacity: .2; }
+  }
+
+  .footer { text-align: center; padding: 20px; font-size: 12px; color: var(--text2); line-height: 1.8; }
+
+  @media (max-width: 600px) {
+    .hero { padding: 26px 0 22px; }
+    .hero h1 { font-size: 19px; }
+    .hero .sub { font-size: 12px; }
+    .score-bar { gap: 8px; padding: 9px 12px; }
+    .score-bar .btn { padding: 6px 12px; font-size: 12px; }
+    .q-card { padding: 16px; }
+    .q-title { font-size: 14px; }
+    .opt { font-size: 13.5px; padding: 9px 12px; }
+    .btn-big { width: 100%; padding: 15px 10px; font-size: 16px; }
+    .result-banner { padding: 22px 14px; }
+    .warm-card { padding: 18px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">华南大区 · 深莞片区 · 培训考核</div>
+    <h1>2026年12月商务政策 · 知识测试</h1>
+    <div class="sub">双十二关闸 · C 端积分尾款券 · 门店个人激励 · 运营排名与实奖 · 车型权益大表</div>
+  </div>
+</div>
+
+<div class="score-bar">
+  <span class="score-text">已得分</span>
+  <span class="score-num" id="scoreNum">0</span>
+  <span class="score-total">/ 100</span>
+  <button class="btn" id="showResultBtn" onclick="submitAll()">提交并查看成绩</button>
+</div>
+
+<div class="container">
+
+  <!-- ========== 选择题 ========== -->
+  <div class="section-tag section-tag-choice">📘 一、单项选择题（10题 × 5分 = 50分）</div>
+
+  <div class="q-card" id="q1">
+    <div class="q-head"><div class="q-num">1</div>
+      <div class="q-title">12 月全部政策里，最早的「关闸」节点是哪一天？<span class="q-type q-type-choice">选择题</span></div></div>
+    <div class="opt-list">
+      <label class="opt" onclick="selectOpt(this,'q1')"><input type="radio" name="q1" value="A"><span class="opt-label">A. 12.31 24:00</span></label>
+      <label class="opt" onclick="selectOpt(this,'q1')"><input type="radio" name="q1" value="B"><span class="opt-label">B. 12.13 24:00</span></label>
+      <label class="opt" onclick="selectOpt(this,'q1')"><input type="radio" name="q1" value="C"><span class="opt-label">C. 2027.1.31</span></label>
+      <label class="opt" onclick="selectOpt(this,'q1')"><input type="radio" name="q1" value="D"><span class="opt-label">D. 12.15 24:00</span></label>
+    </div>
+    <div class="explain" id="explain1"></div>
+  </div>
+
+  <div class="q-card" id="q2">
+    <div class="q-head"><div class="q-num">2</div>
+      <div class="q-title">12 月「A05 限时专项」发给购车人的 C 端能量积分力度是？<span class="q-type q-type-choice">选择题</span></div></div>
+    <div class="opt-list">
+      <label class="opt" onclick="selectOpt(this,'q2')"><input type="radio" name="q2" value="A"><span class="opt-label">A. 3000 积分/台</span></label>
+      <label class="opt" onclick="selectOpt(this,'q2')"><input type="radio" name="q2" value="B"><span class="opt-label">B. 5000 积分/台</span></label>
+      <label class="opt" onclick="selectOpt(this,'q2')"><input type="radio" name="q2" value="C"><span class="opt-label">C. 6000 积分/台</span></label>
+      <label class="opt" onclick="selectOpt(this,'q2')"><input type="radio" name="q2" value="D"><span class="opt-label">D. 10000 积分/台</span></label>
+    </div>
+    <div class="explain" id="explain2"></div>
+  </div>
+
+  <div class="q-card" id="q3">
+    <div class="q-head"><div class="q-num">3</div>
+      <div class="q-title">「双十二限时专项」的 5000 能量积分政策，覆盖几个车系？<span class="q-type q-type-choice">选择题</span></div></div>
+    <div class="opt-list">
+      <label class="opt" onclick="selectOpt(this,'q3')"><input type="radio" name="q3" value="A"><span class="opt-label">A. 7 个车系</span></label>
+      <label class="opt" onclick="selectOpt(this,'q3')"><input type="radio" name="q3" value="B"><span class="opt-label">B. 4 个车系</span></label>
+      <label class="opt" onclick="selectOpt(this,'q3')"><input type="radio" name="q3" value="C"><span class="opt-label">C. 5 个车系</span></label>
+      <label class="opt" onclick="selectOpt(this,'q3')"><input type="radio" name="q3" value="D"><span class="opt-label">D. 9 个车系</span></label>
+    </div>
+    <div class="explain" id="explain3"></div>
+  </div>
+
+  <div class="q-card" id="q4">
+    <div class="q-head"><div class="q-num">4</div>
+      <div class="q-title">12 月零售运营管理激励，按月度考核总分排名「前 20%（第一组）」的单台额度是？<span class="q-type q-type-choice">选择题</span></div></div>
+    <div class="opt-list">
+      <label class="opt" onclick="selectOpt(this,'q4')"><input type="radio" name="q4" value="A"><span class="opt-label">A. 800 元/台</span></label>
+      <label class="opt" onclick="selectOpt(this,'q4')"><input type="radio" name="q4" value="B"><span class="opt-label">B. 1300 元/台</span></label>
+      <label class="opt" onclick="selectOpt(this,'q4')"><input type="radio" name="q4" value="C"><span class="opt-label">C. 1600 元/台</span></label>
+      <label class="opt" onclick="selectOpt(this,'q4')"><input type="radio" name="q4" value="D"><span class="opt-label">D. 2000 元/台</span></label>
+    </div>
+    <div class="explain" id="explain4"></div>
+  </div>
+
+  <div class="q-card" id="q5">
+    <div class="q-head"><div class="q-num">5</div>
+      <div class="q-title">12 月零售运营管理激励的「实奖」，正确计算口径是？<span class="q-type q-type-choice">选择题</span></div></div>
+    <div class="opt-list">
+      <label class="opt" onclick="selectOpt(this,'q5')"><input type="radio" name="q5" value="A"><span class="opt-label">A. 组别额度 × 零小跑交付台数</span></label>
+      <label class="opt" onclick="selectOpt(this,'q5')"><input type="radio" name="q5" value="B"><span class="opt-label">B. 组别额度 × 线下检核系数 × 零小跑交付台数 ＋ 负激励</span></label>
+      <label class="opt" onclick="selectOpt(this,'q5')"><input type="radio" name="q5" value="C"><span class="opt-label">C. 组别额度 ＋ 负激励，直接发放</span></label>
+      <label class="opt" onclick="selectOpt(this,'q5')"><input type="radio" name="q5" value="D"><span class="opt-label">D. 组别额度 × 潜客流程执行得分</span></label>
+    </div>
+    <div class="explain" id="explain5"></div>
+  </div>
+
+  <div class="q-card" id="q6">
+    <div class="q-head"><div class="q-num">6</div>
+      <div class="q-title">12 月销售政策大表「本品增换购」栏，本月新增的口径是？<span class="q-type q-type-choice">选择题</span></div></div>
+    <div class="opt-list">
+      <label class="opt" onclick="selectOpt(this,'q6')"><input type="radio" name="q6" value="A"><span class="opt-label">A. 旧车为公司户、新车为同一公司户也可以享受</span></label>
+      <label class="opt" onclick="selectOpt(this,'q6')"><input type="radio" name="q6" value="B"><span class="opt-label">B. 仅限个人户对个人户，公司户一律不算</span></label>
+      <label class="opt" onclick="selectOpt(this,'q6')"><input type="radio" name="q6" value="C"><span class="opt-label">C. 全车系统一上调为 5000 元</span></label>
+      <label class="opt" onclick="selectOpt(this,'q6')"><input type="radio" name="q6" value="D"><span class="opt-label">D. 12 月起取消本品增换购</span></label>
+    </div>
+    <div class="explain" id="explain6"></div>
+  </div>
+
+  <div class="q-card" id="q7">
+    <div class="q-head"><div class="q-num">7</div>
+      <div class="q-title">按 12 月销售政策大表的金融方案，D19 的「0 利息」至高可享？<span class="q-type q-type-choice">选择题</span></div></div>
+    <div class="opt-list">
+      <label class="opt" onclick="selectOpt(this,'q7')"><input type="radio" name="q7" value="A"><span class="opt-label">A. 至高享 4.3 万 2 年 0 息</span></label>
+      <label class="opt" onclick="selectOpt(this,'q7')"><input type="radio" name="q7" value="B"><span class="opt-label">B. 至高享 8 万 2 年 0 息</span></label>
+      <label class="opt" onclick="selectOpt(this,'q7')"><input type="radio" name="q7" value="C"><span class="opt-label">C. 至高享 15 万 2 年 0 息</span></label>
+      <label class="opt" onclick="selectOpt(this,'q7')"><input type="radio" name="q7" value="D"><span class="opt-label">D. 至高享 25 万 2 年 0 息</span></label>
+    </div>
+    <div class="explain" id="explain7"></div>
+  </div>
+
+  <div class="q-card" id="q8">
+    <div class="q-head"><div class="q-num">8</div>
+      <div class="q-title">12 月「A05 全系体验工程师专项」400 元/台的发放对象是？<span class="q-type q-type-choice">选择题</span></div></div>
+    <div class="opt-list">
+      <label class="opt" onclick="selectOpt(this,'q8')"><input type="radio" name="q8" value="A"><span class="opt-label">A. 购车客户（零跑 App 尾款券）</span></label>
+      <label class="opt" onclick="selectOpt(this,'q8')"><input type="radio" name="q8" value="B"><span class="opt-label">B. 经销商门店返利账户</span></label>
+      <label class="opt" onclick="selectOpt(this,'q8')"><input type="radio" name="q8" value="C"><span class="opt-label">C. 体验工程师 ＋ 店长</span></label>
+      <label class="opt" onclick="selectOpt(this,'q8')"><input type="radio" name="q8" value="D"><span class="opt-label">D. 交付中心</span></label>
+    </div>
+    <div class="explain" id="explain8"></div>
+  </div>
+
+  <div class="q-card" id="q9">
+    <div class="q-head"><div class="q-num">9</div>
+      <div class="q-title">D99 门店个人现金红包（1500 元京东卡/台）的认定条件，下列哪项是必须的？<span class="q-type q-type-choice">选择题</span></div></div>
+    <div class="opt-list">
+      <label class="opt" onclick="selectOpt(this,'q9')"><input type="radio" name="q9" value="A"><span class="opt-label">A. 任意渠道下定即可，无需定金门槛</span></label>
+      <label class="opt" onclick="selectOpt(this,'q9')"><input type="radio" name="q9" value="B"><span class="opt-label">B. 官方渠道下定并支付 5000 元定金</span></label>
+      <label class="opt" onclick="selectOpt(this,'q9')"><input type="radio" name="q9" value="C"><span class="opt-label">C. 必须是置换 / 增换购客户</span></label>
+      <label class="opt" onclick="selectOpt(this,'q9')"><input type="radio" name="q9" value="D"><span class="opt-label">D. 须在 12.13 前完成交付</span></label>
+    </div>
+    <div class="explain" id="explain9"></div>
+  </div>
+
+  <div class="q-card" id="q10">
+    <div class="q-head"><div class="q-num">10</div>
+      <div class="q-title">相对 11 月，12 月 B 端政策明确「取消」了哪项激励？<span class="q-type q-type-choice">选择题</span></div></div>
+    <div class="opt-list">
+      <label class="opt" onclick="selectOpt(this,'q10')"><input type="radio" name="q10" value="A"><span class="opt-label">A. D99 门店个人现金红包</span></label>
+      <label class="opt" onclick="selectOpt(this,'q10')"><input type="radio" name="q10" value="B"><span class="opt-label">B. A05 超额锁单激励（四档）与 C10 超额锁单激励（四档）</span></label>
+      <label class="opt" onclick="selectOpt(this,'q10')"><input type="radio" name="q10" value="C"><span class="opt-label">C. A05 体验工程师激励</span></label>
+      <label class="opt" onclick="selectOpt(this,'q10')"><input type="radio" name="q10" value="D"><span class="opt-label">D. 双十二限时专项</span></label>
+    </div>
+    <div class="explain" id="explain10"></div>
+  </div>
+
+  <!-- ========== 判断题 ========== -->
+  <div class="section-tag section-tag-judge">⚖️ 二、判断题（10题 × 5分 = 50分）</div>
+
+  <div class="q-card" id="j1">
+    <div class="q-head"><div class="q-num">11</div>
+      <div class="q-title">12 月销售政策大表中「整车终身质保、三电终身质保」仅首任非营运车主享受，需要 100% 传递给客户。<span class="q-type q-type-judge">判断题</span></div></div>
+    <div class="opt-list">
+      <label class="opt" onclick="selectOpt(this,'j1')"><input type="radio" name="j1" value="A"><span class="opt-label">A. 正确</span></label>
+      <label class="opt" onclick="selectOpt(this,'j1')"><input type="radio" name="j1" value="B"><span class="opt-label">B. 错误</span></label>
+    </div>
+    <div class="explain" id="explain11"></div>
+  </div>
+
+  <div class="q-card" id="j2">
+    <div class="q-head"><div class="q-num">12</div>
+      <div class="q-title">A05 同时落在「A05 专项 6000 积分」与「双十二专项 5000 积分」两个窗口内，按政策口径可叠加享受。<span class="q-type q-type-judge">判断题</span></div></div>
+    <div class="opt-list">
+      <label class="opt" onclick="selectOpt(this,'j2')"><input type="radio" name="j2" value="A"><span class="opt-label">A. 正确</span></label>
+      <label class="opt" onclick="selectOpt(this,'j2')"><input type="radio" name="j2" value="B"><span class="opt-label">B. 错误</span></label>
+    </div>
+    <div class="explain" id="explain12"></div>
+  </div>
+
+  <div class="q-card" id="j3">
+    <div class="q-head"><div class="q-num">13</div>
+      <div class="q-title">「双十二限时专项」按 12.31 关闸，客户 12.20 下定仍可享受 5000 能量积分。<span class="q-type q-type-judge">判断题</span></div></div>
+    <div class="opt-list">
+      <label class="opt" onclick="selectOpt(this,'j3')"><input type="radio" name="j3" value="A"><span class="opt-label">A. 正确</span></label>
+      <label class="opt" onclick="selectOpt(this,'j3')"><input type="radio" name="j3" value="B"><span class="opt-label">B. 错误</span></label>
+    </div>
+    <div class="explain" id="explain13"></div>
+  </div>
+
+  <div class="q-card" id="j4">
+    <div class="q-head"><div class="q-num">14</div>
+      <div class="q-title">门店达成「同集团 11—12 月达成率 ≥100%」豁免项后，可同时豁免新保线上出单率负激励与线下检核系数。<span class="q-type q-type-judge">判断题</span></div></div>
+    <div class="opt-list">
+      <label class="opt" onclick="selectOpt(this,'j4')"><input type="radio" name="j4" value="A"><span class="opt-label">A. 正确</span></label>
+      <label class="opt" onclick="selectOpt(this,'j4')"><input type="radio" name="j4" value="B"><span class="opt-label">B. 错误</span></label>
+    </div>
+    <div class="explain" id="explain14"></div>
+  </div>
+
+  <div class="q-card" id="j5">
+    <div class="q-head"><div class="q-num">15</div>
+      <div class="q-title">A 系列（A10 / A05）不享受零售运营管理激励，因此也不纳入达成率考核。<span class="q-type q-type-judge">判断题</span></div></div>
+    <div class="opt-list">
+      <label class="opt" onclick="selectOpt(this,'j5')"><input type="radio" name="j5" value="A"><span class="opt-label">A. 正确</span></label>
+      <label class="opt" onclick="selectOpt(this,'j5')"><input type="radio" name="j5" value="B"><span class="opt-label">B. 错误</span></label>
+    </div>
+    <div class="explain" id="explain15"></div>
+  </div>
+
+  <div class="q-card" id="j6">
+    <div class="q-head"><div class="q-num">16</div>
+      <div class="q-title">按 12 月销售政策大表，27 款 B10 客户「不选零重力座椅」可享尾款抵扣 2000 元。<span class="q-type q-type-judge">判断题</span></div></div>
+    <div class="opt-list">
+      <label class="opt" onclick="selectOpt(this,'j6')"><input type="radio" name="j6" value="A"><span class="opt-label">A. 正确</span></label>
+      <label class="opt" onclick="selectOpt(this,'j6')"><input type="radio" name="j6" value="B"><span class="opt-label">B. 错误</span></label>
+    </div>
+    <div class="explain" id="explain16"></div>
+  </div>
+
+  <div class="q-card" id="j7">
+    <div class="q-head"><div class="q-num">17</div>
+      <div class="q-title">大表「政府权益」中置换补贴为车价 8%、上限 1.5 万元；广州新购补贴 15 万以上补 5000 元。<span class="q-type q-type-judge">判断题</span></div></div>
+    <div class="opt-list">
+      <label class="opt" onclick="selectOpt(this,'j7')"><input type="radio" name="j7" value="A"><span class="opt-label">A. 正确</span></label>
+      <label class="opt" onclick="selectOpt(this,'j7')"><input type="radio" name="j7" value="B"><span class="opt-label">B. 错误</span></label>
+    </div>
+    <div class="explain" id="explain17"></div>
+  </div>
+
+  <div class="q-card" id="j8">
+    <div class="q-head"><div class="q-num">18</div>
+      <div class="q-title">12 月零售运营管理激励月度计分满分 100 分中，「潜客流程执行」单独占 20 分。<span class="q-type q-type-judge">判断题</span></div></div>
+    <div class="opt-list">
+      <label class="opt" onclick="selectOpt(this,'j8')"><input type="radio" name="j8" value="A"><span class="opt-label">A. 正确</span></label>
+      <label class="opt" onclick="selectOpt(this,'j8')"><input type="radio" name="j8" value="B"><span class="opt-label">B. 错误</span></label>
+    </div>
+    <div class="explain" id="explain18"></div>
+  </div>
+
+  <div class="q-card" id="j9">
+    <div class="q-head"><div class="q-num">19</div>
+      <div class="q-title">2026 款 Lafa5（含 Ultra）的 2000 元/台与 D99 的 1500 元，都是发给门店体验工程师个人的京东卡。<span class="q-type q-type-judge">判断题</span></div></div>
+    <div class="opt-list">
+      <label class="opt" onclick="selectOpt(this,'j9')"><input type="radio" name="j9" value="A"><span class="opt-label">A. 正确</span></label>
+      <label class="opt" onclick="selectOpt(this,'j9')"><input type="radio" name="j9" value="B"><span class="opt-label">B. 错误</span></label>
+    </div>
+    <div class="explain" id="explain19"></div>
+  </div>
+
+  <div class="q-card" id="j10">
+    <div class="q-head"><div class="q-num">20</div>
+      <div class="q-title">12 月新增的「双十二限时影音会员年卡」为 QQ 音乐 / B 站 / 爱奇艺 / 喜马拉雅年卡四选一，与双十二能量积分同为 12.1—12.13 窗口，覆盖 A05 / B01 / B10 / 26 款 Lafa5（含 Ultra）4 车型。<span class="q-type q-type-judge">判断题</span></div></div>
+    <div class="opt-list">
+      <label class="opt" onclick="selectOpt(this,'j10')"><input type="radio" name="j10" value="A"><span class="opt-label">A. 正确</span></label>
+      <label class="opt" onclick="selectOpt(this,'j10')"><input type="radio" name="j10" value="B"><span class="opt-label">B. 错误</span></label>
+    </div>
+    <div class="explain" id="explain20"></div>
+  </div>
+
+  <!-- 统一提交 -->
+  <div style="text-align:center; margin: 28px 0 10px;">
+    <button class="btn-big" onclick="submitAll()">📝 提交全部答案并查看成绩</button>
+    <div style="font-size:12px; color:var(--text2); margin-top:8px;">共 20 题 · 每题 5 分 · 做完一次提交即可自动判分并展示解析</div>
+  </div>
+
+  <!-- 结果 -->
+  <div class="result-banner" id="resultBanner">
+    <div class="score-big" id="resultScore">0 分</div>
+    <div class="score-label" id="resultLabel">-</div>
+    <div class="score-detail" id="resultDetail"></div>
+  </div>
+
+  <!-- 情绪价值 · 鼓励语 -->
+  <div class="warm-card" id="warmCard">
+    <div class="warm-head">
+      <div class="warm-title">💌 给你的几句话</div>
+      <button class="warm-btn" id="moreWarmBtn" onclick="renderWarm()">↻ 再送我一句</button>
+    </div>
+    <div class="warm-list" id="warmList"></div>
+    <div class="warm-foot">分数只是这一次的记录，认真过一遍政策的你，才是门店年底收官最稳的底气。</div>
+  </div>
+
+  <div class="restart-wrap" id="restartWrap" style="display:none;">
+    <button class="restart-btn" onclick="location.reload()">🔄 再做一次 / 清空重答</button>
+  </div>
+
+</div>
+
+<div class="footer">
+  零跑汽车华南大区 · 深莞片区 · 2026年12月商务政策知识测试 · 共20题（单项选择10题 + 判断10题，每题5分 = 100分）<br>
+  题目依据《12 月政策一览说明》（6 份限时/专项激励 ＋ 1 份零售运营管理激励 ＋ 《12 月商务政策变化概览》）及《12 月销售政策大表》，具体以政策原文、零小跑通知及零跑 App 公布为准。
+</div>
+
+<script>
+var Q_SCORE = 5;
+
+var QUESTIONS = {
+  q1:  { ans:'B', ansText:'B. 12.13 24:00', exp:'12 月最早的关闸是双十二限时专项：7 车系 5000 能量积分 ＋ 4 车型影音会员年卡四选一，12.1—12.13 24:00 下定并交付，到期即止、不补不追溯。12.31 才是大部分专项下定/交付关闸；A05 体验工程师专项、D99 红包允许交付延到 2027.1.31。别把客户约到月底。' },
+  q2:  { ans:'C', ansText:'C. 6000 积分/台', exp:'《12 月商务政策变化概览》：A05 C 端能量积分「加码」至 6000 积分/台，12.1—12.31 下定并交付，App 积分自动下发，覆盖 C 端＋大客户＋集客订单（不含大客户直销、试驾车订单），与 B/C 端政策叠加享受。5000 是双十二限时专项的力度，别混；大表双十二一栏 A05 也标「5000 能量＋6000 能量」。' },
+  q3:  { ans:'A', ansText:'A. 7 个车系', exp:'双十二限时专项能量积分覆盖 7 车系：A05 / B01 / B10 / C10 / C11 / C16 / 26 款 Lafa5（含 Ultra），政策时间 12.1—12.13，加码 5000 积分/台。注意与「影音会员年卡」4 车型（A05 / B01 / B10 / 26 款 Lafa5 含 Ultra）区分开，两个权益的车型范围不同。' },
+  q4:  { ans:'C', ansText:'C. 1600 元/台', exp:'12 月运营激励按月度考核总分排名分 5 档：前 20%=1600、21%—40%=1300、41%—70%=800、71%—95%=500、后 5%=0 元/台；同分按交付量排序。档位只是起点，实奖还要乘线下检核系数。' },
+  q5:  { ans:'B', ansText:'B. 组别额度 × 线下检核系数 × 零小跑交付台数 ＋ 负激励', exp:'公式：实奖 ＝ 组别额度 × 线下检核系数 × 零小跑交付台数 ＋ 负激励。交付台数不含试驾车、大客户直销、A 系列；检核系数后 30% = 0，档位再高当月也归零；销售客诉满意度、新保线上出单率为负激励、不参与计分，直接在实奖中扣减。' },
+  q6:  { ans:'A', ansText:'A. 旧车为公司户、新车为同一公司户也可以享受', exp:'12 月销售政策大表「本品增换购」栏注明：新增「旧车为公司户、新车为同一公司户也可以享受」；金额 A05 / A10 为 3000 元、其余车系 4000 元（D19 10000、D99 2000＋8000 他品增换购）。公司户场景本月起可正常认定，别再按旧口径拒掉。' },
+  q7:  { ans:'D', ansText:'D. 至高享 25 万 2 年 0 息', exp:'大表金融方案：主流车系「0 利息：至高享 4.3 万 2 年 0 息」；Lafa5 Ultra 8 万、D99 15 万、D19 至高 25 万 2 年 0 息。对应 D19 金融补贴「贴息至高 13000 元」，与《变化概览》「D19 金融贴息加码 5200 元，贴息额度由 7800 元/台调整到 13000」相互印证。' },
+  q8:  { ans:'C', ansText:'C. 体验工程师 ＋ 店长', exp:'A05 全系体验工程师专项 400 元/台发给「体验工程师 ＋ 店长」，锁单 12.1—12.31、交付 12.1—2027.1.31，交付次月返利兑付，重复订单不享受、作假追溯回收。三笔激励对象各不同：D99 1500 京东卡发在岗体验工程师个人、Lafa5 2000 元/台为门店销售返利，勿混发冒领。' },
+  q9:  { ans:'B', ansText:'B. 官方渠道下定并支付 5000 元定金', exp:'D99 门店个人现金红包 1500 元京东卡/台：须官方渠道下定、付 5000 元定金；12.1—12.31 下定且 2027.1.31 前交付；重复下单不享受；2027.2 以京东卡发至零小跑在岗体验工程师个人。12.13 是双十二专项关闸，与 D99 无关。' },
+  q10: { ans:'B', ansText:'B. A05 超额锁单激励（四档）与 C10 超额锁单激励（四档）', exp:'《12 月商务政策变化概览》：B 端只有两类动作——取消「A05 超额锁单激励」（0/500/1000/2000 四档）与「C10 超额锁单激励」（0/200/400/800 四档），加码「A05 体验工程师激励 400 元/台」，其余车系 B 端与 C 端政策全部延续 11 月。别再按 11 月口径给门店算账或对客户承诺。' },
+
+  j1:  { ans:'A', ansText:'正确', exp:'大表「质保权益」栏：整车终身质保、三电终身质保（仅首任非营运车主）——请 100% 传递给客户。同表赠品栏含 7kW 充电桩（部分车型「含 30 米基础安装」）、交付礼包二选一（腰靠/植绒脚垫/5m 便携充电枪等）；「为什么买零跑」第一条即整车及三电终身质保。' },
+  j2:  { ans:'A', ansText:'正确', exp:'两份能量积分政策均注明可叠加：A05 专项 6000 积分（12.1—12.31）＋ 双十二专项 5000 积分（12.1—12.13），A05 在 12.13 前下定并交付可叠加享受；大表双十二一栏 A05 亦标「5000 能量＋6000 能量」。给客户讲清「一台车能拿几笔」，但不得承诺政策外权益，具体以区域下发版本为准。' },
+  j3:  { ans:'B', ansText:'错误', exp:'双十二限时专项 12.1—12.13 24:00 下定并交付，到期即止、不补不追溯；12.20 下定已过期，不再享受 5000 能量积分与影音会员年卡。12.31 是 A05 专项、A05 体验工程师锁单、D99 下定、12 月限时权益、Lafa5 交付的关闸，别把两个节点记串。' },
+  j4:  { ans:'B', ansText:'错误', exp:'达成率豁免（同集团 11—12 月达成率 ≥100%）→ 可享 1600 元/台，且只同时豁免「新保线上出单率」负激励；不豁免销售客诉满意度负激励，也不豁免线下检核系数。后 30% 检核系数仍为 0，当月实奖照常归零。' },
+  j5:  { ans:'B', ansText:'错误', exp:'A 系列（A10 / A05）不享受激励，但须纳入考核：实奖公式的交付台数虽排除 A 系列，但豁免项、否决项（考核车型含 A10 / A05 / C01）、专项车型加码（A10 / A05 / B10 / C10 全系合并达成率 ≥100%）均包含 A 系列。' },
+  j6:  { ans:'A', ansText:'正确', exp:'大表「十二月优惠」栏：27 款 B10「不选零重力座椅尾款抵扣 2000」；同表「选装基金」栏 B10 为「零重力舒适套装 6000→10000」，B01 为「零重力舒适套装 6000」。另新 Lafa5 有「3000 上市优惠」，A05 / A10 / 27 款 C10 / C11 / C16 等享 950 元交强险抵扣券，注意逐车型对表。' },
+  j7:  { ans:'A', ansText:'正确', exp:'大表「政府权益」：置换补贴＝车价 8%，上限 1.5 万元；广州新购补贴 6—8 万补 2000、8 至 15 万补 4000、15 万以上补 5000。同表「其他车型权益」还有 A10&D19 超出交付承诺周期按 500 能量积分/天、至高 10000 能量积分/台。' },
+  j8:  { ans:'B', ansText:'错误', exp:'「潜客流程执行」不计入 100 分，改为线下检核系数直接乘入实发金额（前 20%→1、21—40%→0.8、41—70%→0.5、后 30%→0）。月度满分 100 ＝ 分组销售 20 ＋ 人员配备 20 ＋ 潜客到店率 30 ＋ 到店交付率 30；销售客诉满意度、新保线上出单率为负激励、不计分。' },
+  j9:  { ans:'B', ansText:'错误', exp:'易混淆点：2026 款 Lafa5（含 Ultra）2000 元/台是兑付到「门店」（销售返利，2027.1 兑付，12.1—12.31 完成交付、重复交付只享一次）；D99 1500 元是京东卡发给「在岗体验工程师个人」（2027.2 发放）。此外 C 端还有「Lafa ONE 岁」基金 2000 元/台尾款抵扣券发至购车人零跑 App。三者对象、形式、时间都不同。' },
+  j10: { ans:'A', ansText:'正确', exp:'《12 月商务政策变化概览》新增「双十二限时影音会员年卡权益」：政策时间 12.1—12.13、加码 QQ 音乐 / B 站 / 爱奇艺 / 喜马拉雅年卡会员四选一、政策车型 A05 / B01 / B10 / 26 款 Lafa5（含 Ultra）共 4 车型，与双十二能量积分同窗口。该权益原 7 份通知未列，按零小跑通知为准；范围比 7 车系能量积分更窄。' }
+};
+
+var Q_ORDER = ['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10','j1','j2','j3','j4','j5','j6','j7','j8','j9','j10'];
+
+/* ===== 鼓励语池（情绪价值） ===== */
+var WARM_HIGH = [
+  '这份卷子几乎被你拿捏了，12 月的档位、关闸、口径都记在心里，门店有你很稳。',
+  '能把 12.13 和 12.31 两个关闸、三笔激励的发放对象都分清楚，是真下过功夫的人。',
+  '政策读得这么细，客户问起积分和尾款券，你一定答得从容。',
+  '不是运气好，是你把 7 份通知和大表都认真对了一遍。',
+  '满分级别的专注，藏在你平时对数字的较真里。',
+  '你把复杂的政策，变成了团队能听懂的话，这就是本事。',
+  '别人还在翻通知，你已经能给别人讲了，这就是年底的标杆。',
+  '细节不漏、口径不乱，这份扎实就是 12 月收官的底气。',
+  '认真的人自带光，这份成绩就是最好的证明。',
+  '把政策吃透的人，冲起双十二和月目标来心里最有底。',
+  '你记住的不只是金额，更是背后要守的关闸和红线，很难得。',
+  '这份答卷，配得上一句：专业，且靠谱。'
+];
+var WARM_MID = [
+  '12 月政策点多、窗口还分两三个，能记住大半已经很不容易了。',
+  '错的那几题，现在都变成了你最熟的几题。',
+  '方向对了，剩下的只是把 12.13 这类细节再对齐一遍。',
+  '你在进步，只是这个月恰好又新增了变化概览和大表口径。',
+  '不必追求一次满分，稳稳往前就是最好的节奏。',
+  '愿意花时间坐下来答完 20 题，本身就值得一个赞。',
+  '把解析再扫一眼，下次就是你的高光时刻。',
+  '你已经把主干抓住了，车型权益的枝节慢慢补就好。',
+  '认真过一遍的人，走进门店时心里是有底的。',
+  '分数是今天的，掌握是长期的，你已经在路上了。',
+  '差的那几分，是给下一次留的惊喜。',
+  '慢一点没关系，你一直没停下，这就很棒。'
+];
+var WARM_LOW = [
+  '12 月政策本来就密，愿意完整做一遍，比分数更值得肯定。',
+  '这不是评判，只是陪你把 12 月的通知和大表再过一遍。',
+  '今天错的每一题，解析都替你标好了，慢慢看就好。',
+  '刚开始谁都会绕晕，尤其这个月关闸和发放对象改了好几处。',
+  '别急着给自己打分，你已经比没翻开政策的自己多走了一步。',
+  '把解析当作一页速查表，需要时回来翻翻就行。',
+  '分数会翻篇，认真不会，这份用心我们收到了。',
+  '年底门店的节奏已经够快了，这里不用赶，按自己的步子来。',
+  '记不住很正常，重要的是知道去哪儿查、和谁确认。',
+  '你已经把最难的那一步做完了——开始。',
+  '这一程辛苦了，先给自己一点掌声，再看解析也不迟。',
+  '政策是工具，不是考题；用得顺手，比背得满分更重要。'
+];
+var WARM_PERFECT = '满分收官！20 题全对，12 月政策这块你就是行走的说明书 🎉';
+var WARM_ICONS = ['💪','🌱','✨','🤝'];
+var warmPool = WARM_HIGH;
+
+function shuffle(arr){
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function renderWarm(){
+  var list = document.getElementById('warmList');
+  var pick = shuffle(warmPool).slice(0, 3);
+  var html = '';
+  if (window.__perfect && warmPool === WARM_HIGH) {
+    html += '<div class="warm-item"><span class="wi">🏆</span><span>' + WARM_PERFECT + '</span></div>';
+  }
+  for (var i = 0; i < pick.length; i++) {
+    html += '<div class="warm-item"><span class="wi">' + WARM_ICONS[(i + 1) % WARM_ICONS.length] + '</span><span>' + pick[i] + '</span></div>';
+  }
+  list.innerHTML = html;
+}
+
+function selectOpt(el, qid) {
+  var siblings = el.parentNode.querySelectorAll('.opt');
+  siblings.forEach(function(s) { s.classList.remove('selected'); });
+  el.classList.add('selected');
+  el.querySelector('input').checked = true;
+}
+function getUserAnswer(qid) {
+  var sel = document.querySelector('input[name="' + qid + '"]:checked');
+  return sel ? sel.value : null;
+}
+function explainId(qid) {
+  return 'explain' + (qid.charAt(0) === 'q' ? qid.slice(1) : (10 + parseInt(qid.slice(1), 10)));
+}
+function gradeQuestion(qid) {
+  var q = QUESTIONS[qid];
+  var card = document.getElementById(qid);
+  var explain = document.getElementById(explainId(qid));
+  var userAns = getUserAnswer(qid);
+  card.querySelectorAll('.opt').forEach(function(opt) {
+    var input = opt.querySelector('input');
+    if (input.value === q.ans) opt.classList.add('correct-opt');
+    if (input.checked && input.value !== q.ans) opt.classList.add('wrong-opt');
+    opt.style.pointerEvents = 'none';
+  });
+  var correct = (userAns === q.ans);
+  if (correct) {
+    card.classList.add('correct');
+    explain.className = 'explain show correct-explain';
+    explain.innerHTML = '<div class="explain-tag">✅ 回答正确 (+' + Q_SCORE + '分)</div>正确答案：' + q.ansText + '<br>' + q.exp;
+    return Q_SCORE;
+  } else {
+    card.classList.add('wrong');
+    explain.className = 'explain show wrong-explain';
+    explain.innerHTML = '<div class="explain-tag">❌ 回答错误 (0分)</div>正确答案：' + q.ansText + '<br>' + q.exp;
+    return 0;
+  }
+}
+function animateScore(el, target) {
+  var start = null, dur = 900;
+  function step(ts) {
+    if (!start) start = ts;
+    var p = Math.min((ts - start) / dur, 1);
+    var ease = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(target * ease) + ' 分';
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+function confetti() {
+  var box = document.createElement('div');
+  box.className = 'confetti';
+  var colors = ['#00A4A6','#FF6B2C','#F5A623','#0EA55F','#2B6CB0','#E8392B','#7C3AED'];
+  for (var i = 0; i < 42; i++) {
+    var s = document.createElement('i');
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.background = colors[i % colors.length];
+    s.style.animationDuration = (1.8 + Math.random() * 1.6) + 's';
+    s.style.animationDelay = (Math.random() * 0.7) + 's';
+    s.style.width = (6 + Math.random() * 6) + 'px';
+    s.style.height = (10 + Math.random() * 8) + 'px';
+    box.appendChild(s);
+  }
+  document.body.appendChild(box);
+  setTimeout(function() { box.remove(); }, 4200);
+}
+
+var submitted = false;
+function submitAll() {
+  if (submitted) return;
+  for (var i = 0; i < Q_ORDER.length; i++) {
+    var k = Q_ORDER[i];
+    if (getUserAnswer(k) === null) {
+      alert('还有题目未作答，请完成全部 20 题后再提交！');
+      document.getElementById(k).scrollIntoView({ behavior:'smooth', block:'center' });
+      return;
+    }
+  }
+  var total = 0;
+  for (var i = 0; i < Q_ORDER.length; i++) total += gradeQuestion(Q_ORDER[i]);
+  document.getElementById('scoreNum').textContent = total;
+  submitted = true;
+  var topBtn = document.getElementById('showResultBtn');
+  topBtn.disabled = true; topBtn.textContent = '已交卷';
+
+  var banner = document.getElementById('resultBanner');
+  var labelEl = document.getElementById('resultLabel');
+  var detailEl = document.getElementById('resultDetail');
+  var correctCount = document.querySelectorAll('.q-card.correct').length;
+  var wrongCount = document.querySelectorAll('.q-card.wrong').length;
+
+  if (total >= 85) {
+    banner.className = 'result-banner show pass';
+    labelEl.textContent = total === 100 ? '🏆 满分！12月商政了如指掌，太强了！' : '🎉 优秀！12月商政掌握扎实，已通过考核！';
+  } else if (total >= 60) {
+    banner.className = 'result-banner show mid';
+    labelEl.textContent = '✅ 合格！主干都抓住了，再补几处细节就更稳。';
+  } else {
+    banner.className = 'result-banner show fail';
+    labelEl.textContent = '💙 没关系，解析都给你标好了，咱们再过一遍就好。';
+  }
+  detailEl.textContent = '答对 ' + correctCount + ' 题 · 答错 ' + wrongCount + ' 题 · 每题 5 分';
+  animateScore(document.getElementById('resultScore'), total);
+
+  window.__perfect = (total === 100);
+  warmPool = total >= 85 ? WARM_HIGH : (total >= 60 ? WARM_MID : WARM_LOW);
+  renderWarm();
+  document.getElementById('warmCard').classList.add('show');
+  document.getElementById('restartWrap').style.display = 'block';
+  confetti();
+  banner.scrollIntoView({ behavior:'smooth', block:'center' });
+}
+</script>
+
+</body>
+</html>
